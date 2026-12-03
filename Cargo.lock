@@ -842,9 +842,9 @@ dependencies = [
 
 [[package]]
 name = "error-ext"
-version = "0.4.6"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09babd1a531d724de175c0d9f8bad9ae4b65da107b6762056f88536f441c9a5a"
+checksum = "46aae93b81ca1b8fe57ee5703fd76fb4057d6646314fdaec5311f7e0d307c5ab"
 
 [[package]]
 name = "etcetera"
