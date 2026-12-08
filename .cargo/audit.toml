@@ -8,4 +8,7 @@ ignore = [
     # astral-tokio-tar is unmaintained and only reaches the tests through testcontainers, which
     # still depends on it in every release.
     "RUSTSEC-2026-0440",
+    # chrono is in the lock only as serde_with's optional chrono_0_4, which no crate enables, so it
+    # is never built.
+    "RUSTSEC-2026-0543",
 ]
