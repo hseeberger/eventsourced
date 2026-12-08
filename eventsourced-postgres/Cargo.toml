@@ -10,22 +10,23 @@ documentation = "https://docs.rs/eventsourced-postgres/latest/eventsourced_postg
 publish       = true
 
 [dependencies]
-eventsourced    = { path = "../eventsourced", version = "0.27.1" }
-async-stream    = { workspace = true }
-bb8-postgres    = { version = "0.9" }
-bytes           = { version = "1.11" }
-futures         = { version = "0.3" }
-humantime-serde = { workspace = true }
-serde           = { version = "1.0", features = [ "derive" ] }
-thiserror       = { workspace = true }
-tokio           = { workspace = true }
-tokio-postgres  = { version = "0.7", features = [ "with-uuid-1" ] }
-tracing         = { workspace = true }
+eventsourced   = { path = "../eventsourced", version = "0.27.1" }
+async-stream   = { workspace = true }
+bb8-postgres   = { version = "0.9" }
+bytes          = { version = "1.11" }
+futures        = { version = "0.3" }
+jiff           = { workspace = true, features = [ "serde", "std" ] }
+serde          = { version = "1.0", features = [ "derive" ] }
+thiserror      = { workspace = true }
+tokio          = { workspace = true }
+tokio-postgres = { version = "0.7", features = [ "with-uuid-1" ] }
+tracing        = { workspace = true }
 
 [dev-dependencies]
 composed               = { workspace = true }
 error-ext              = { workspace = true }
 eventsourced           = { path = "../eventsourced", version = "0.27.1", features = [ "serde_json" ] }
+serde_json             = { version = "1.0" }
 testcontainers         = { workspace = true }
 testcontainers-modules = { workspace = true, features = [ "postgres" ] }
 tokio                  = { workspace = true, features = [ "macros" ] }

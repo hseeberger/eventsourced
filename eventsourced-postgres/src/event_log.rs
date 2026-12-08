@@ -6,6 +6,7 @@ use bb8_postgres::{PostgresConnectionManager, bb8::Pool};
 use bytes::Bytes;
 use eventsourced::event_log::EventLog;
 use futures::{Stream, StreamExt, TryStreamExt};
+use jiff::fmt::serde::unsigned_duration::friendly;
 use serde::{Deserialize, Serialize};
 use std::{
     error::Error as StdError,
@@ -380,7 +381,10 @@ pub struct Config {
     pub events_table: String,
 
     /// The interval at which the event log is polled for new events.
-    #[serde(default = "poll_interval_default", with = "humantime_serde")]
+    #[serde(
+        default = "poll_interval_default",
+        with = "friendly::compact::required"
+    )]
     pub poll_interval: Duration,
 
     /// The capacity of the broadcast channel for entity IDs.
@@ -437,10 +441,49 @@ mod tests {
     use error_ext::BoxError;
     use eventsourced::{binarize, event_log::EventLog};
     use futures::{StreamExt, TryStreamExt};
-    use std::{future, num::NonZeroU64};
+    use serde_json::json;
+    use std::{future, num::NonZeroU64, time::Duration};
     use testcontainers::{ImageExt, runners::AsyncRunner};
     use testcontainers_modules::postgres::Postgres;
     use uuid::Uuid;
+
+    #[test]
+    fn test_config_poll_interval() -> Result<(), BoxError> {
+        let config = |poll_interval: Option<&str>| {
+            let mut config = json!({
+                "host": "localhost",
+                "port": 5432,
+                "user": "postgres",
+                "password": "",
+                "dbname": "postgres",
+                "sslmode": "prefer",
+            });
+            if let Some(poll_interval) = poll_interval {
+                config["poll-interval"] = json!(poll_interval);
+            }
+            serde_json::from_value::<PostgresEventLogConfig>(config)
+        };
+
+        assert_eq!(
+            config(Some("500ms"))?.poll_interval,
+            Duration::from_millis(500)
+        );
+        assert_eq!(config(None)?.poll_interval, Duration::from_secs(2));
+        assert_eq!(config(Some("0s"))?.poll_interval, Duration::ZERO);
+        assert_eq!(
+            config(Some("24h"))?.poll_interval,
+            Duration::from_secs(24 * 60 * 60)
+        );
+        assert!(config(Some("0")).is_err());
+        assert!(config(Some("1d")).is_err());
+
+        let expected = config(Some("1m 30s"))?;
+        let actual =
+            serde_json::from_value::<PostgresEventLogConfig>(serde_json::to_value(&expected)?)?;
+        assert_eq!(actual.poll_interval, expected.poll_interval);
+
+        Ok(())
+    }
 
     #[tokio::test]
     async fn test_event_log() -> Result<(), BoxError> {
