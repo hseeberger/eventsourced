@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.15.0](https://github.com/hseeberger/eventsourced/compare/eventsourced-postgres-v0.14.2...eventsourced-postgres-v0.15.0) - 2026-12-08
+
+### Documentation
+
+- Regenerate changelogs with the unified config ([#517](https://github.com/hseeberger/eventsourced/pull/517))
+
+### Miscellaneous Tasks
+
+- Rename docker-compose.yaml to compose.yaml ([#488](https://github.com/hseeberger/eventsourced/pull/488))
+- Unify docker-compose and read its facts via composed ([#426](https://github.com/hseeberger/eventsourced/pull/426))
+
+### Dependencies
+
+- [**breaking**] Replace humantime-serde with jiff ([#539](https://github.com/hseeberger/eventsourced/pull/539))
+
+
 ## [0.14.2](https://github.com/hseeberger/eventsourced/compare/eventsourced-postgres-v0.14.1...eventsourced-postgres-v0.14.2) - 2026-08-13
 
 ### Documentation
