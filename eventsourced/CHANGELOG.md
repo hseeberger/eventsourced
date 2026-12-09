@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.28.0](https://github.com/hseeberger/eventsourced/compare/eventsourced-v0.27.1...eventsourced-v0.28.0) - 2026-12-08
+
+### Documentation
+
+- Regenerate changelogs with the unified config ([#517](https://github.com/hseeberger/eventsourced/pull/517))
+
+### Dependencies
+
+- [**breaking**] Bump error-ext from 0.4.6 to 0.5.0 in the cargo-major group ([#534](https://github.com/hseeberger/eventsourced/pull/534))
+
+
 ## [0.27.1](https://github.com/hseeberger/eventsourced/compare/eventsourced-v0.27.0...eventsourced-v0.27.1) - 2026-08-13
 
 ### Bug Fixes

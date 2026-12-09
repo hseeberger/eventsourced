@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.18.0](https://github.com/hseeberger/eventsourced/compare/eventsourced-nats-v0.17.0...eventsourced-nats-v0.18.0) - 2026-12-08
+
+### Documentation
+
+- Regenerate changelogs with the unified config ([#517](https://github.com/hseeberger/eventsourced/pull/517))
+
+### Dependencies
+
+- [**breaking**] Bump error-ext from 0.4.6 to 0.5.0 in the cargo-major group ([#534](https://github.com/hseeberger/eventsourced/pull/534))
+- [**breaking**] Bump async-nats ([#525](https://github.com/hseeberger/eventsourced/pull/525))
+- [**breaking**] Bump async-nats ([#512](https://github.com/hseeberger/eventsourced/pull/512))
+
+
 ## [0.17.0](https://github.com/hseeberger/eventsourced/compare/eventsourced-nats-v0.16.0...eventsourced-nats-v0.17.0) - 2026-11-14
 
 ### Changed
